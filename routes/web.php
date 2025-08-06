@@ -19,28 +19,27 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\HomeController;
 
 // FRONTEND (TAMU) DOMAIN
-Route::domain('eventease.amarishoteltasikmalaya.com')->group(function () {
-    Route::get('/', function () {
-        return view('landing');
-    })->name('landing');
 
-    Route::get('/events', [\App\Http\Controllers\BookingController::class, 'eventList'])->name('events.list');
-    Route::get('/events/{event}', [\App\Http\Controllers\BookingController::class, 'show'])->name('events.show');
-    Route::get('/booking', [\App\Http\Controllers\BookingController::class, 'showForm'])->name('booking.form');
-    Route::post('/booking', [\App\Http\Controllers\BookingController::class, 'submit'])->name('booking.submit');
-    Route::post('/booking/payment-proof', [\App\Http\Controllers\BookingController::class, 'uploadPaymentProof'])->name('booking.payment_proof');
-    Route::post('/guest-review', [\App\Http\Controllers\GuestReviewController::class, 'store'])->name('guest-review.store');
-    Route::get('/venue', [\App\Http\Controllers\BookingController::class, 'venue'])->name('venue');
-    Route::get('/gallery', function () {
-        $galleries = \App\Models\Gallery::latest()->get();
-        return view('gallery', compact('galleries'));
-    })->name('gallery');
+Route::get('/', function () {
+    return view('landing');
+})->name('landing');
 
-    Route::middleware('auth')->group(function () {
-        Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
-        Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
-        Route::delete('/profile', [\App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
-    });
+Route::get('/events', [\App\Http\Controllers\BookingController::class, 'eventList'])->name('events.list');
+Route::get('/events/{event}', [\App\Http\Controllers\BookingController::class, 'show'])->name('events.show');
+Route::get('/booking', [\App\Http\Controllers\BookingController::class, 'showForm'])->name('booking.form');
+Route::post('/booking', [\App\Http\Controllers\BookingController::class, 'submit'])->name('booking.submit');
+Route::post('/booking/payment-proof', [\App\Http\Controllers\BookingController::class, 'uploadPaymentProof'])->name('booking.payment_proof');
+Route::post('/guest-review', [\App\Http\Controllers\GuestReviewController::class, 'store'])->name('guest-review.store');
+Route::get('/venue', [\App\Http\Controllers\BookingController::class, 'venue'])->name('venue');
+Route::get('/gallery', function () {
+    $galleries = \App\Models\Gallery::latest()->get();
+    return view('gallery', compact('galleries'));
+})->name('gallery');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [\App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::get('/my-bookings', [\App\Http\Controllers\BookingController::class, 'myBookings'])->middleware('auth')->name('my-bookings');
